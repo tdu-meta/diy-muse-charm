@@ -1,0 +1,861 @@
+{
+  "cases": [
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "short-two-turns:turn-1"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 7,
+          "result": "r:short-two-turns:turn-1",
+          "task_id": "short-two-turns:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:short-two-turns:turn-1",
+          "ms": 12,
+          "task_id": "short-two-turns:turn-1",
+          "token": "紫色"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 30,
+          "task_id": "short-two-turns:turn-1"
+        }
+      ],
+      "expected_token": "紫色",
+      "kind": "short",
+      "name": "short-two-turns",
+      "result": "r:short-two-turns:turn-1",
+      "route": "sim-charm",
+      "task": "short-two-turns:turn-1",
+      "want": {
+        "effect_count": 0,
+        "execution_count": 0,
+        "status": "PASS"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 16,
+          "task_id": "short-two-turns:turn-2"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 21,
+          "result": "r:short-two-turns:turn-2",
+          "task_id": "short-two-turns:turn-2"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:short-two-turns:turn-2",
+          "ms": 26,
+          "task_id": "short-two-turns:turn-2",
+          "token": "七"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 31,
+          "task_id": "short-two-turns:turn-2"
+        }
+      ],
+      "expected_token": "七",
+      "kind": "short",
+      "name": "short-two-turns:second",
+      "result": "r:short-two-turns:turn-2",
+      "route": "sim-charm",
+      "task": "short-two-turns:turn-2",
+      "want": {
+        "effect_count": 0,
+        "execution_count": 0,
+        "status": "PASS"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "event": "followup_end",
+          "ms": 7,
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "followup:pending-followup:turn-1",
+          "ms": 17,
+          "task_id": "pending-followup:turn-1",
+          "token": "七"
+        },
+        {
+          "event": "channel_ready",
+          "ms": 21,
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 23,
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 24,
+          "operation": "exec-1",
+          "result": "r:pending-followup:turn-1",
+          "task_id": "pending-followup:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 25,
+          "result": "r:pending-followup:turn-1",
+          "task_id": "pending-followup:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 28,
+          "result": "r:pending-followup:turn-1",
+          "task_id": "pending-followup:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:pending-followup:turn-1",
+          "ms": 33,
+          "task_id": "pending-followup:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 37,
+          "task_id": "pending-followup:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "concurrent",
+      "name": "pending-followup",
+      "result": "r:pending-followup:turn-1",
+      "route": "sim-charm",
+      "task": "pending-followup:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "PASS"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "visible-no-receipt:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "visible-no-receipt:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 7,
+          "task_id": "visible-no-receipt:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 8,
+          "operation": "exec-1",
+          "result": "r:visible-no-receipt:turn-1",
+          "task_id": "visible-no-receipt:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 9,
+          "result": "r:visible-no-receipt:turn-1",
+          "task_id": "visible-no-receipt:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:visible-no-receipt:turn-1",
+          "ms": 15,
+          "task_id": "visible-no-receipt:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "ack_timeout",
+          "ms": 19,
+          "result": "r:visible-no-receipt:turn-1",
+          "task_id": "visible-no-receipt:turn-1"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 19,
+          "task_id": "visible-no-receipt:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "visible-no-receipt",
+      "result": "r:visible-no-receipt:turn-1",
+      "route": "sim-charm",
+      "task": "visible-no-receipt:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "receipt-no-audio:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "receipt-no-audio:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 7,
+          "task_id": "receipt-no-audio:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 8,
+          "operation": "exec-1",
+          "result": "r:receipt-no-audio:turn-1",
+          "task_id": "receipt-no-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 9,
+          "result": "r:receipt-no-audio:turn-1",
+          "task_id": "receipt-no-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 12,
+          "result": "r:receipt-no-audio:turn-1",
+          "task_id": "receipt-no-audio:turn-1"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 21,
+          "task_id": "receipt-no-audio:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "receipt-no-audio",
+      "result": "r:receipt-no-audio:turn-1",
+      "route": "sim-charm",
+      "task": "receipt-no-audio:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "capture-missing:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "capture-missing:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 7,
+          "task_id": "capture-missing:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 8,
+          "operation": "exec-1",
+          "result": "r:capture-missing:turn-1",
+          "task_id": "capture-missing:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 9,
+          "result": "r:capture-missing:turn-1",
+          "task_id": "capture-missing:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 12,
+          "result": "r:capture-missing:turn-1",
+          "task_id": "capture-missing:turn-1"
+        },
+        {
+          "audio_observed": false,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 16,
+          "task_id": "capture-missing:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "capture-missing",
+      "result": "r:capture-missing:turn-1",
+      "route": "sim-charm",
+      "task": "capture-missing:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "UNVERIFIED"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 22,
+          "task_id": "stale-audio:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 25,
+          "operation": "exec-2",
+          "task_id": "stale-audio:turn-1"
+        },
+        {
+          "effect": "effect-2",
+          "event": "effect_committed",
+          "ms": 27,
+          "task_id": "stale-audio:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 28,
+          "operation": "exec-2",
+          "result": "r:stale-audio:turn-1",
+          "task_id": "stale-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 29,
+          "result": "r:stale-audio:turn-1",
+          "task_id": "stale-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 32,
+          "result": "r:stale-audio:turn-1",
+          "task_id": "stale-audio:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:stale-audio:previous",
+          "ms": 37,
+          "task_id": "stale-audio:previous",
+          "token": "松石-19"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 41,
+          "task_id": "stale-audio:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "stale-audio",
+      "result": "r:stale-audio:turn-1",
+      "route": "sim-charm",
+      "task": "stale-audio:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "event": "disconnect",
+          "ms": 6,
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 8,
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 9,
+          "operation": "exec-1",
+          "result": "r:reconnect-once:turn-1",
+          "task_id": "reconnect-once:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 10,
+          "result": "r:reconnect-once:turn-1",
+          "task_id": "reconnect-once:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "reconnect",
+          "ms": 12,
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "attempt": 2,
+          "event": "result_replay",
+          "ms": 15,
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 20,
+          "result": "r:reconnect-once:turn-1",
+          "task_id": "reconnect-once:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:reconnect-once:turn-1",
+          "ms": 25,
+          "task_id": "reconnect-once:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 29,
+          "task_id": "reconnect-once:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "reconnect",
+      "name": "reconnect-once",
+      "result": "r:reconnect-once:turn-1",
+      "route": "sim-charm",
+      "task": "reconnect-once:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "PASS"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "event": "disconnect",
+          "ms": 6,
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 8,
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 9,
+          "operation": "exec-1",
+          "result": "r:reconnect-duplicate:turn-1",
+          "task_id": "reconnect-duplicate:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 10,
+          "result": "r:reconnect-duplicate:turn-1",
+          "task_id": "reconnect-duplicate:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "reconnect",
+          "ms": 12,
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "attempt": 2,
+          "event": "result_replay",
+          "ms": 15,
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 19,
+          "operation": "exec-2",
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 22,
+          "operation": "exec-2",
+          "result": "r:reconnect-duplicate:turn-1",
+          "task_id": "reconnect-duplicate:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 25,
+          "result": "r:reconnect-duplicate:turn-1",
+          "task_id": "reconnect-duplicate:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:reconnect-duplicate:turn-1",
+          "ms": 30,
+          "task_id": "reconnect-duplicate:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 34,
+          "task_id": "reconnect-duplicate:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "reconnect",
+      "name": "reconnect-duplicate",
+      "result": "r:reconnect-duplicate:turn-1",
+      "route": "sim-charm",
+      "task": "reconnect-duplicate:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 2,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "event": "disconnect",
+          "ms": 6,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 8,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 9,
+          "operation": "exec-1",
+          "result": "r:reconnect-duplicate-alias:turn-1",
+          "task_id": "reconnect-duplicate-alias:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 10,
+          "result": "r:reconnect-duplicate-alias:turn-1",
+          "task_id": "reconnect-duplicate-alias:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "reconnect",
+          "ms": 12,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "attempt": 2,
+          "event": "result_replay",
+          "ms": 15,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 19,
+          "operation": "exec-2",
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 25,
+          "result": "r:reconnect-duplicate-alias:turn-1",
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:reconnect-duplicate-alias:turn-1",
+          "ms": 30,
+          "task_id": "reconnect-duplicate-alias:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 34,
+          "task_id": "reconnect-duplicate-alias:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "reconnect",
+      "name": "reconnect-duplicate-alias",
+      "result": "r:reconnect-duplicate-alias:turn-1",
+      "route": "sim-charm",
+      "task": "reconnect-duplicate-alias:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 2,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "truncated-audio:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "truncated-audio:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 7,
+          "task_id": "truncated-audio:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 8,
+          "operation": "exec-1",
+          "result": "r:truncated-audio:turn-1",
+          "task_id": "truncated-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 9,
+          "result": "r:truncated-audio:turn-1",
+          "task_id": "truncated-audio:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 12,
+          "result": "r:truncated-audio:turn-1",
+          "task_id": "truncated-audio:turn-1"
+        },
+        {
+          "complete": false,
+          "endpoint": "sim-charm",
+          "event": "audible",
+          "id": "r:truncated-audio:turn-1",
+          "ms": 17,
+          "task_id": "truncated-audio:turn-1",
+          "token": null
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 20,
+          "task_id": "truncated-audio:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "truncated-audio",
+      "result": "r:truncated-audio:turn-1",
+      "route": "sim-charm",
+      "task": "truncated-audio:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "FAIL"
+      }
+    },
+    {
+      "events": [
+        {
+          "event": "speech_end",
+          "ms": 2,
+          "task_id": "wrong-endpoint:turn-1"
+        },
+        {
+          "event": "backend_start",
+          "ms": 5,
+          "operation": "exec-1",
+          "task_id": "wrong-endpoint:turn-1"
+        },
+        {
+          "effect": "effect-1",
+          "event": "effect_committed",
+          "ms": 7,
+          "task_id": "wrong-endpoint:turn-1"
+        },
+        {
+          "event": "backend_done",
+          "ms": 8,
+          "operation": "exec-1",
+          "result": "r:wrong-endpoint:turn-1",
+          "task_id": "wrong-endpoint:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "event": "session_append",
+          "ms": 9,
+          "result": "r:wrong-endpoint:turn-1",
+          "task_id": "wrong-endpoint:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "endpoint": "sim-charm",
+          "event": "front_ack",
+          "ms": 12,
+          "result": "r:wrong-endpoint:turn-1",
+          "task_id": "wrong-endpoint:turn-1"
+        },
+        {
+          "complete": true,
+          "endpoint": "sim-other",
+          "event": "audible",
+          "id": "r:wrong-endpoint:turn-1",
+          "ms": 17,
+          "task_id": "wrong-endpoint:turn-1",
+          "token": "青竹-73"
+        },
+        {
+          "audio_observed": true,
+          "event": "window_closed",
+          "journal_observed": true,
+          "ms": 21,
+          "task_id": "wrong-endpoint:turn-1"
+        }
+      ],
+      "expected_token": "青竹-73",
+      "kind": "delegated",
+      "name": "wrong-endpoint",
+      "result": "r:wrong-endpoint:turn-1",
+      "route": "sim-charm",
+      "task": "wrong-endpoint:turn-1",
+      "want": {
+        "effect_count": 1,
+        "execution_count": 1,
+        "status": "FAIL"
+      }
+    }
+  ],
+  "provenance": "offline simulator PCM projection; Eval ms fields contain ordinal ticks, not elapsed time; phone actions unobserved; alias starts joined by original intent",
+  "version": 1
+}

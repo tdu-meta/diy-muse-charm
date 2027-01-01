@@ -1,0 +1,715 @@
+{
+  "version": "muse-charm-acceptance-v1",
+  "provenance": "synthetic event records; no audio or device used",
+  "cases": [
+    {
+      "name": "short-board",
+      "route": "board",
+      "kind": "short",
+      "task": "short-board",
+      "result": "r:short-board",
+      "expected_token": "紫色",
+      "events": [
+        {
+          "task_id": "short-board",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "short-board",
+          "ms": 1280,
+          "event": "front_ack",
+          "result": "r:short-board",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "short-board",
+          "ms": 1800,
+          "event": "audible",
+          "id": "r:short-board",
+          "token": "紫色",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "short-board",
+          "ms": 3500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "PASS",
+        "first_audio_ms": 800,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "short-phone",
+      "route": "phone",
+      "kind": "short",
+      "task": "short-phone",
+      "result": "r:short-phone",
+      "expected_token": "紫色",
+      "events": [
+        {
+          "task_id": "short-phone",
+          "ms": 400,
+          "event": "phone_pickup"
+        },
+        {
+          "task_id": "short-phone",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "short-phone",
+          "ms": 1160,
+          "event": "front_ack",
+          "result": "r:short-phone",
+          "endpoint": "phone"
+        },
+        {
+          "task_id": "short-phone",
+          "ms": 1650,
+          "event": "audible",
+          "id": "r:short-phone",
+          "token": "紫色",
+          "endpoint": "phone",
+          "complete": true
+        },
+        {
+          "task_id": "short-phone",
+          "ms": 3500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "PASS",
+        "first_audio_ms": 650,
+        "phone_pickups": 1
+      }
+    },
+    {
+      "name": "async-board",
+      "route": "board",
+      "kind": "concurrent",
+      "task": "async-board",
+      "result": "r:async-board",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "async-board",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 1050,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 1650,
+          "event": "followup_end"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 1850,
+          "event": "audible",
+          "id": "followup:async-board",
+          "token": "七",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "async-board",
+          "ms": 2300,
+          "event": "backend_done",
+          "result": "r:async-board",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 2325,
+          "event": "session_append",
+          "result": "r:async-board",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 2350,
+          "event": "front_ack",
+          "result": "r:async-board",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 2500,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "async-board",
+          "ms": 2800,
+          "event": "audible",
+          "id": "r:async-board",
+          "token": "青竹-73",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "async-board",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "PASS",
+        "first_audio_ms": 1800,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "async-phone",
+      "route": "phone",
+      "kind": "concurrent",
+      "task": "async-phone",
+      "result": "r:async-phone",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "async-phone",
+          "ms": 400,
+          "event": "phone_pickup"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 950,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 1650,
+          "event": "followup_end"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 1850,
+          "event": "audible",
+          "id": "followup:async-phone",
+          "token": "七",
+          "endpoint": "phone",
+          "complete": true
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 2200,
+          "event": "backend_done",
+          "result": "r:async-phone",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 2225,
+          "event": "session_append",
+          "result": "r:async-phone",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 2250,
+          "event": "front_ack",
+          "result": "r:async-phone",
+          "endpoint": "phone"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 2400,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 2700,
+          "event": "audible",
+          "id": "r:async-phone",
+          "token": "青竹-73",
+          "endpoint": "phone",
+          "complete": true
+        },
+        {
+          "task_id": "async-phone",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "PASS",
+        "first_audio_ms": 1700,
+        "phone_pickups": 1
+      }
+    },
+    {
+      "name": "visible-no-receipt",
+      "route": "board",
+      "kind": "delegated",
+      "task": "visible-no-receipt",
+      "result": "r:visible-no-receipt",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 1050,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 2300,
+          "event": "backend_done",
+          "result": "r:visible-no-receipt",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 2325,
+          "event": "session_append",
+          "result": "r:visible-no-receipt",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 2500,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 3200,
+          "event": "ack_timeout",
+          "result": "r:visible-no-receipt",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "visible-no-receipt",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "FAIL",
+        "first_audio_ms": null,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "receipt-no-audio",
+      "route": "board",
+      "kind": "delegated",
+      "task": "receipt-no-audio",
+      "result": "r:receipt-no-audio",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 1050,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 2300,
+          "event": "backend_done",
+          "result": "r:receipt-no-audio",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 2325,
+          "event": "session_append",
+          "result": "r:receipt-no-audio",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 2350,
+          "event": "front_ack",
+          "result": "r:receipt-no-audio",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 2500,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 3300,
+          "event": "player_started"
+        },
+        {
+          "task_id": "receipt-no-audio",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "FAIL",
+        "first_audio_ms": null,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "capture-missing",
+      "route": "board",
+      "kind": "delegated",
+      "task": "capture-missing",
+      "result": "r:capture-missing",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "capture-missing",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 1050,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 2300,
+          "event": "backend_done",
+          "result": "r:capture-missing",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 2325,
+          "event": "session_append",
+          "result": "r:capture-missing",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 2350,
+          "event": "front_ack",
+          "result": "r:capture-missing",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 2500,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 3300,
+          "event": "player_started"
+        },
+        {
+          "task_id": "capture-missing",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": false,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "UNVERIFIED",
+        "first_audio_ms": null,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "stale-audio",
+      "route": "board",
+      "kind": "delegated",
+      "task": "stale-audio",
+      "result": "r:stale-audio",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "stale-audio",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 1050,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 2300,
+          "event": "backend_done",
+          "result": "r:stale-audio",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 2325,
+          "event": "session_append",
+          "result": "r:stale-audio",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 2350,
+          "event": "front_ack",
+          "result": "r:stale-audio",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 2500,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "previous",
+          "ms": 2800,
+          "event": "audible",
+          "id": "r:previous",
+          "token": "松石-19",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "stale-audio",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "FAIL",
+        "first_audio_ms": null,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "reconnect-once",
+      "route": "board",
+      "kind": "reconnect",
+      "task": "reconnect-once",
+      "result": "r:reconnect-once",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "reconnect-once",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 1100,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 1200,
+          "event": "disconnect"
+        },
+        {
+          "ms": 1499,
+          "event": "effect_committed",
+          "task_id": "reconnect-once",
+          "effect": "effect-1"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 1500,
+          "event": "backend_done",
+          "result": "r:reconnect-once",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 1800,
+          "event": "session_append",
+          "result": "r:reconnect-once",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 2400,
+          "event": "reconnect"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 2450,
+          "event": "result_replay",
+          "attempt": "send-2"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 2550,
+          "event": "front_ack",
+          "result": "r:reconnect-once",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 2600,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 2900,
+          "event": "audible",
+          "id": "r:reconnect-once",
+          "token": "青竹-73",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "reconnect-once",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "PASS",
+        "first_audio_ms": 1900,
+        "phone_pickups": 0
+      }
+    },
+    {
+      "name": "reconnect-duplicate",
+      "route": "board",
+      "kind": "reconnect",
+      "task": "reconnect-duplicate",
+      "result": "r:reconnect-duplicate",
+      "expected_token": "青竹-73",
+      "events": [
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 1000,
+          "event": "speech_end"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 1100,
+          "event": "backend_start",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 1200,
+          "event": "disconnect"
+        },
+        {
+          "ms": 1499,
+          "event": "effect_committed",
+          "task_id": "reconnect-duplicate",
+          "effect": "effect-1"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 1500,
+          "event": "backend_done",
+          "result": "r:reconnect-duplicate",
+          "token": "青竹-73",
+          "operation": "op-1"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 1800,
+          "event": "session_append",
+          "result": "r:reconnect-duplicate",
+          "token": "青竹-73"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2400,
+          "event": "reconnect"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2450,
+          "event": "result_replay",
+          "attempt": "send-2"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2500,
+          "event": "backend_start",
+          "operation": "op-2"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2550,
+          "event": "front_ack",
+          "result": "r:reconnect-duplicate",
+          "endpoint": "board"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2600,
+          "event": "channel_ready"
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 2900,
+          "event": "audible",
+          "id": "r:reconnect-duplicate",
+          "token": "青竹-73",
+          "endpoint": "board",
+          "complete": true
+        },
+        {
+          "task_id": "reconnect-duplicate",
+          "ms": 4500,
+          "event": "window_closed",
+          "audio_observed": true,
+          "journal_observed": true
+        }
+      ],
+      "want": {
+        "status": "FAIL",
+        "first_audio_ms": 1900,
+        "phone_pickups": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "errno": 1,
+  "error": "EPERM",
+  "probe": "AF_INET/SOCK_DGRAM connect_ex to 127.0.0.1:0 without sending"
+}

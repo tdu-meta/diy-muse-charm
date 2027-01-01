@@ -1,0 +1,90 @@
+[
+  {
+    "actual_acoustic_playback": "UNVERIFIED",
+    "association": "single task and shared fixture turn; no wire-level commentary/audio join",
+    "capture_sha256": "7e0993caefaf0715c69c3b7c8832d88b061c4c7599f41c1df522f2d972f066e5",
+    "captured_bytes": 4800,
+    "case": "normal",
+    "commentary_frontend": "PASS",
+    "connection_id_from_gateway_diagnostic": "frontend-fixture-1",
+    "conversation_write": "local simulated conversation stored; live conversation export unobserved",
+    "device_chunk_bytes": [
+      3072,
+      768,
+      960
+    ],
+    "endpoint": "charm-offline-fixture",
+    "endpoint_application_receipt": "PASS (simulator extension)",
+    "endpoint_capture": "PASS (simulation)",
+    "first_segment_match": true,
+    "fixture_matching_ack_at_ms": 950,
+    "fixture_sent_at_ms": 800,
+    "fixture_timeout_at_ms": null,
+    "gateway_delta_bytes": [
+      3840,
+      960
+    ],
+    "gcp_session_id": "main",
+    "gcp_version": "7.0.0",
+    "ignored_client_event_ids": [
+      "delegation_update_fixture_wrong"
+    ],
+    "last_segment_match": true,
+    "provider_session_id": "live-fixture-1",
+    "request_id": "delegation_update_fixture_result",
+    "response_id": "voice-fixture-1",
+    "source_commit": "399fda964338fa8fa3a683a3330bda230a79efca",
+    "status": "PASS",
+    "task_completion": "fixture projection observed",
+    "turn_id": "turn-fixture-1",
+    "uplink_frame_bytes": [
+      960,
+      960,
+      960
+    ]
+  },
+  {
+    "actual_acoustic_playback": "UNVERIFIED",
+    "association": "single task and shared fixture turn; no wire-level commentary/audio join",
+    "capture_sha256": "7e0993caefaf0715c69c3b7c8832d88b061c4c7599f41c1df522f2d972f066e5",
+    "captured_bytes": 4800,
+    "case": "missing-matching-ack",
+    "commentary_frontend": "FAIL",
+    "connection_id_from_gateway_diagnostic": "frontend-fixture-1",
+    "conversation_write": "local simulated conversation stored; live conversation export unobserved",
+    "device_chunk_bytes": [
+      3072,
+      768,
+      960
+    ],
+    "endpoint": "charm-offline-fixture",
+    "endpoint_application_receipt": "PASS (simulator extension)",
+    "endpoint_capture": "PASS (simulation)",
+    "first_segment_match": true,
+    "fixture_matching_ack_at_ms": null,
+    "fixture_sent_at_ms": 800,
+    "fixture_timeout_at_ms": 5800,
+    "gateway_delta_bytes": [
+      3840,
+      960
+    ],
+    "gcp_session_id": "main",
+    "gcp_version": "7.0.0",
+    "ignored_client_event_ids": [
+      "delegation_update_fixture_wrong"
+    ],
+    "last_segment_match": true,
+    "provider_session_id": "live-fixture-1",
+    "request_id": "delegation_update_fixture_result",
+    "response_id": "voice-fixture-1",
+    "source_commit": "399fda964338fa8fa3a683a3330bda230a79efca",
+    "status": "FAIL",
+    "task_completion": "fixture projection observed",
+    "turn_id": "turn-fixture-1",
+    "uplink_frame_bytes": [
+      960,
+      960,
+      960
+    ]
+  }
+]

@@ -1,0 +1,225 @@
+{
+  "counts": {
+    "FAIL": 4,
+    "PASS": 5,
+    "UNVERIFIED": 1
+  },
+  "provenance": "synthetic event records; no audio or device used",
+  "rows": [
+    {
+      "backend_to_receipt_ms": null,
+      "case": "short-board",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "N/A",
+        "conversation": "N/A",
+        "frontend": "PASS",
+        "playback": "PASS"
+      },
+      "effect_count": 0,
+      "execution_count": 0,
+      "first_audio_ms": 800,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": 520,
+      "reconnect_to_audio_ms": null,
+      "result": "r:short-board",
+      "route": "board",
+      "status": "PASS",
+      "task": "short-board"
+    },
+    {
+      "backend_to_receipt_ms": null,
+      "case": "short-phone",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "N/A",
+        "conversation": "N/A",
+        "frontend": "PASS",
+        "playback": "PASS"
+      },
+      "effect_count": 0,
+      "execution_count": 0,
+      "first_audio_ms": 650,
+      "phone_pickups": 1,
+      "receipt_to_audio_ms": 490,
+      "reconnect_to_audio_ms": null,
+      "result": "r:short-phone",
+      "route": "phone",
+      "status": "PASS",
+      "task": "short-phone"
+    },
+    {
+      "backend_to_receipt_ms": 50,
+      "case": "async-board",
+      "channel_ready_to_audio_ms": 300,
+      "checks": {
+        "backend": "PASS",
+        "concurrent": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "PASS"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": 1800,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": 450,
+      "reconnect_to_audio_ms": null,
+      "result": "r:async-board",
+      "route": "board",
+      "status": "PASS",
+      "task": "async-board"
+    },
+    {
+      "backend_to_receipt_ms": 50,
+      "case": "async-phone",
+      "channel_ready_to_audio_ms": 300,
+      "checks": {
+        "backend": "PASS",
+        "concurrent": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "PASS"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": 1700,
+      "phone_pickups": 1,
+      "receipt_to_audio_ms": 450,
+      "reconnect_to_audio_ms": null,
+      "result": "r:async-phone",
+      "route": "phone",
+      "status": "PASS",
+      "task": "async-phone"
+    },
+    {
+      "backend_to_receipt_ms": null,
+      "case": "visible-no-receipt",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "PASS",
+        "conversation": "PASS",
+        "frontend": "FAIL",
+        "playback": "FAIL"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": null,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": null,
+      "reconnect_to_audio_ms": null,
+      "result": "r:visible-no-receipt",
+      "route": "board",
+      "status": "FAIL",
+      "task": "visible-no-receipt"
+    },
+    {
+      "backend_to_receipt_ms": 50,
+      "case": "receipt-no-audio",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "FAIL"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": null,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": null,
+      "reconnect_to_audio_ms": null,
+      "result": "r:receipt-no-audio",
+      "route": "board",
+      "status": "FAIL",
+      "task": "receipt-no-audio"
+    },
+    {
+      "backend_to_receipt_ms": 50,
+      "case": "capture-missing",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "UNVERIFIED"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": null,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": null,
+      "reconnect_to_audio_ms": null,
+      "result": "r:capture-missing",
+      "route": "board",
+      "status": "UNVERIFIED",
+      "task": "capture-missing"
+    },
+    {
+      "backend_to_receipt_ms": 50,
+      "case": "stale-audio",
+      "channel_ready_to_audio_ms": null,
+      "checks": {
+        "backend": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "FAIL"
+      },
+      "effect_count": 0,
+      "execution_count": 1,
+      "first_audio_ms": null,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": null,
+      "reconnect_to_audio_ms": null,
+      "result": "r:stale-audio",
+      "route": "board",
+      "status": "FAIL",
+      "task": "stale-audio"
+    },
+    {
+      "backend_to_receipt_ms": 1050,
+      "case": "reconnect-once",
+      "channel_ready_to_audio_ms": 300,
+      "checks": {
+        "backend": "PASS",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "PASS",
+        "reconnect": "PASS"
+      },
+      "effect_count": 1,
+      "execution_count": 1,
+      "first_audio_ms": 1900,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": 350,
+      "reconnect_to_audio_ms": 500,
+      "result": "r:reconnect-once",
+      "route": "board",
+      "status": "PASS",
+      "task": "reconnect-once"
+    },
+    {
+      "backend_to_receipt_ms": 1050,
+      "case": "reconnect-duplicate",
+      "channel_ready_to_audio_ms": 300,
+      "checks": {
+        "backend": "FAIL",
+        "conversation": "PASS",
+        "frontend": "PASS",
+        "playback": "PASS",
+        "reconnect": "FAIL"
+      },
+      "effect_count": 1,
+      "execution_count": 2,
+      "first_audio_ms": 1900,
+      "phone_pickups": 0,
+      "receipt_to_audio_ms": 350,
+      "reconnect_to_audio_ms": 500,
+      "result": "r:reconnect-duplicate",
+      "route": "board",
+      "status": "FAIL",
+      "task": "reconnect-duplicate"
+    }
+  ],
+  "version": "muse-charm-acceptance-v1"
+}

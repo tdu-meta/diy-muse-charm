@@ -1,0 +1,9 @@
+test_backend_received_and_played_are_separate (__main__.OfflineM0Test) ... ok
+test_duplicate_submit_after_ack_loss_executes_once (__main__.OfflineM0Test) ... ok
+test_generated_audio_bytes_round_trip (__main__.OfflineM0Test) ... ok
+test_new_voice_frame_while_job_is_pending (__main__.OfflineM0Test) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

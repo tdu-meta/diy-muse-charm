@@ -1,0 +1,755 @@
+[
+  {
+    "case": "short-two-turns",
+    "checks": {
+      "two_turns": "PASS"
+    },
+    "kind": "short",
+    "status": "PASS",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:short-two-turns:turn-1",
+            "actual_task_id": "short-two-turns:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": null,
+            "first_frame_tick": 12,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "d18026892e042088b72101893892587c35e6acf45566cf294251e72b7e3b0bb8",
+              "7a171196298739c2edddc5af1c1af3cc6d20fbfd35c0be3489cb728fc13b3e60",
+              "ad7ae7eee9c327ca82339afd800ef4b26c4ab376033efa259a52a730ffe59a9e"
+            ],
+            "last_frame_tick": 14,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "N/A",
+          "conversation": "N/A",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": null,
+        "effect_count": 0,
+        "endpoint_id": "sim-charm",
+        "execution_count": 0,
+        "execution_id": null,
+        "expected_token": "紫色",
+        "first_matching_frame_tick": 12,
+        "intent_id": "intent:short-two-turns:turn-1",
+        "last_matching_frame_tick": 14,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "color",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 7,
+        "request_attempts": 1,
+        "result_id": "r:short-two-turns:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "short-two-turns:turn-1"
+      },
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:short-two-turns:turn-2",
+            "actual_task_id": "short-two-turns:turn-2",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": null,
+            "first_frame_tick": 26,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "3a9e37e7105b8105da34c7d5ce21dece30d72026b062e108df620709330b970f",
+              "4d816ed9a3f144c577fc711e37a57b4cb9b9541035f7f3072714e41c6c934576",
+              "5d700c2fae3d304310cfd345d1f9542bd9821b2ff6d8afc659ebdf3fa33bf2c9"
+            ],
+            "last_frame_tick": 28,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:2"
+          }
+        ],
+        "checks": {
+          "backend": "N/A",
+          "conversation": "N/A",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": null,
+        "effect_count": 0,
+        "endpoint_id": "sim-charm",
+        "execution_count": 0,
+        "execution_id": null,
+        "expected_token": "七",
+        "first_matching_frame_tick": 26,
+        "intent_id": "intent:short-two-turns:turn-2",
+        "last_matching_frame_tick": 28,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "followup",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 21,
+        "request_attempts": 1,
+        "result_id": "r:short-two-turns:turn-2",
+        "result_send_attempts": 1,
+        "speech_end_tick": 16,
+        "task_id": "short-two-turns:turn-2"
+      }
+    ]
+  },
+  {
+    "case": "pending-followup",
+    "checks": {
+      "concurrent": "PASS"
+    },
+    "kind": "concurrent",
+    "status": "PASS",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:pending-followup:turn-1",
+            "actual_task_id": "pending-followup:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 33,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 35,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:2"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": 24,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": 33,
+        "intent_id": "intent:pending-followup:turn-1",
+        "last_matching_frame_tick": 35,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 28,
+        "request_attempts": 1,
+        "result_id": "r:pending-followup:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "pending-followup:turn-1"
+      },
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:pending-followup:turn-2",
+            "actual_task_id": "pending-followup:turn-2",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": null,
+            "first_frame_tick": 17,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "3a9e37e7105b8105da34c7d5ce21dece30d72026b062e108df620709330b970f",
+              "4d816ed9a3f144c577fc711e37a57b4cb9b9541035f7f3072714e41c6c934576",
+              "5d700c2fae3d304310cfd345d1f9542bd9821b2ff6d8afc659ebdf3fa33bf2c9"
+            ],
+            "last_frame_tick": 19,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "N/A",
+          "conversation": "N/A",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": null,
+        "effect_count": 0,
+        "endpoint_id": "sim-charm",
+        "execution_count": 0,
+        "execution_id": null,
+        "expected_token": "七",
+        "first_matching_frame_tick": 17,
+        "intent_id": "intent:pending-followup:turn-2",
+        "last_matching_frame_tick": 19,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "followup",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 12,
+        "request_attempts": 1,
+        "result_id": "r:pending-followup:turn-2",
+        "result_send_attempts": 1,
+        "speech_end_tick": 7,
+        "task_id": "pending-followup:turn-2"
+      }
+    ]
+  },
+  {
+    "case": "visible-no-receipt",
+    "checks": {},
+    "kind": "delegated",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 0,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:visible-no-receipt:turn-1",
+            "actual_task_id": "visible-no-receipt:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 15,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 17,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "FAIL",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": 8,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": 15,
+        "intent_id": "intent:visible-no-receipt:turn-1",
+        "last_matching_frame_tick": 17,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 0,
+        "receipt_tick": null,
+        "request_attempts": 1,
+        "result_id": "r:visible-no-receipt:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "visible-no-receipt:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "receipt-no-audio",
+    "checks": {},
+    "kind": "delegated",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:receipt-no-audio:turn-1",
+            "actual_task_id": "receipt-no-audio:turn-1",
+            "complete_expected_pcm": false,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 17,
+            "first_segment_ok": false,
+            "frame_sha256": [
+              "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+              "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+              "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+            ],
+            "last_frame_tick": 19,
+            "last_segment_ok": false,
+            "observed_samples": 96,
+            "present_signal": false,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "FAIL"
+        },
+        "completion_tick": 8,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": null,
+        "intent_id": "intent:receipt-no-audio:turn-1",
+        "last_matching_frame_tick": null,
+        "matched_playback_count": 0,
+        "playback_with_signal_count": 0,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 12,
+        "request_attempts": 1,
+        "result_id": "r:receipt-no-audio:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "receipt-no-audio:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "capture-missing",
+    "checks": {},
+    "kind": "delegated",
+    "status": "UNVERIFIED",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": false,
+        "capture_stream_count": 0,
+        "captures": [],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "UNVERIFIED"
+        },
+        "completion_tick": 8,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": null,
+        "intent_id": "intent:capture-missing:turn-1",
+        "last_matching_frame_tick": null,
+        "matched_playback_count": 0,
+        "playback_with_signal_count": 0,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 12,
+        "request_attempts": 1,
+        "result_id": "r:capture-missing:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "capture-missing:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "stale-audio",
+    "checks": {},
+    "kind": "delegated",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:stale-audio:previous",
+            "actual_task_id": "stale-audio:previous",
+            "complete_expected_pcm": false,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 37,
+            "first_segment_ok": false,
+            "frame_sha256": [
+              "b6eca449f5a51eac4c8cd4668163fbe957956d89c2656b90e770e9f04f5b29a1",
+              "a9f7d6c263ebb8f08a50f0ff358930ccb4ce023cc5836ce70c525d4dc0f34257",
+              "dc28dc143e8a044b77670dd7aac820f01e2d12ca08114e2d4de9db979045293e"
+            ],
+            "last_frame_tick": 39,
+            "last_segment_ok": false,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:2"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "FAIL"
+        },
+        "completion_tick": 28,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-2",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": null,
+        "intent_id": "intent:stale-audio:turn-1",
+        "last_matching_frame_tick": null,
+        "matched_playback_count": 0,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 32,
+        "request_attempts": 1,
+        "result_id": "r:stale-audio:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 22,
+        "task_id": "stale-audio:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "reconnect-once",
+    "checks": {
+      "reconnect_transport": "PASS"
+    },
+    "kind": "reconnect",
+    "status": "PASS",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:reconnect-once:turn-1",
+            "actual_task_id": "reconnect-once:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 25,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 27,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": 9,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": 25,
+        "intent_id": "intent:reconnect-once:turn-1",
+        "last_matching_frame_tick": 27,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 20,
+        "request_attempts": 2,
+        "result_id": "r:reconnect-once:turn-1",
+        "result_send_attempts": 3,
+        "speech_end_tick": 2,
+        "task_id": "reconnect-once:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "reconnect-duplicate",
+    "checks": {
+      "reconnect_transport": "PASS"
+    },
+    "kind": "reconnect",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:reconnect-duplicate:turn-1",
+            "actual_task_id": "reconnect-duplicate:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 30,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 32,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "FAIL",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": 9,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 2,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": 30,
+        "intent_id": "intent:reconnect-duplicate:turn-1",
+        "last_matching_frame_tick": 32,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 25,
+        "request_attempts": 2,
+        "result_id": "r:reconnect-duplicate:turn-1",
+        "result_send_attempts": 3,
+        "speech_end_tick": 2,
+        "task_id": "reconnect-duplicate:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "reconnect-duplicate-alias",
+    "checks": {
+      "reconnect_transport": "PASS"
+    },
+    "kind": "reconnect",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:reconnect-duplicate-alias:turn-1",
+            "actual_task_id": "reconnect-duplicate-alias:turn-1",
+            "complete_expected_pcm": true,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 30,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 32,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "FAIL",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "PASS"
+        },
+        "completion_tick": 9,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 2,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": 30,
+        "intent_id": "intent:reconnect-duplicate-alias:turn-1",
+        "last_matching_frame_tick": 32,
+        "matched_playback_count": 1,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 25,
+        "request_attempts": 2,
+        "result_id": "r:reconnect-duplicate-alias:turn-1",
+        "result_send_attempts": 3,
+        "speech_end_tick": 2,
+        "task_id": "reconnect-duplicate-alias:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "truncated-audio",
+    "checks": {},
+    "kind": "delegated",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:truncated-audio:turn-1",
+            "actual_task_id": "truncated-audio:turn-1",
+            "complete_expected_pcm": false,
+            "endpoint": "sim-charm",
+            "execution_id": "exec-1",
+            "first_frame_tick": 17,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73"
+            ],
+            "last_frame_tick": 18,
+            "last_segment_ok": false,
+            "observed_samples": 64,
+            "present_signal": true,
+            "stream": "sim-charm:1"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "FAIL"
+        },
+        "completion_tick": 8,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": null,
+        "intent_id": "intent:truncated-audio:turn-1",
+        "last_matching_frame_tick": null,
+        "matched_playback_count": 0,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 12,
+        "request_attempts": 1,
+        "result_id": "r:truncated-audio:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "truncated-audio:turn-1"
+      }
+    ]
+  },
+  {
+    "case": "wrong-endpoint",
+    "checks": {},
+    "kind": "delegated",
+    "status": "FAIL",
+    "turns": [
+      {
+        "app_receipt_count": 1,
+        "capture_available": true,
+        "capture_stream_count": 1,
+        "captures": [
+          {
+            "actual_result_id": "r:wrong-endpoint:turn-1",
+            "actual_task_id": "wrong-endpoint:turn-1",
+            "complete_expected_pcm": false,
+            "endpoint": "sim-other",
+            "execution_id": "exec-1",
+            "first_frame_tick": 17,
+            "first_segment_ok": true,
+            "frame_sha256": [
+              "64db07b4f9912956d832e812139e60ca30e963ed0344d93fa455c69d9ea43a0f",
+              "594271865658aa1caaa4ff217963755053c564700ebf90b206adf58783c55b73",
+              "f26beb10b153bd299837d50c32743bef1a63aa508f756a21e31813f848930dd5"
+            ],
+            "last_frame_tick": 19,
+            "last_segment_ok": true,
+            "observed_samples": 96,
+            "present_signal": true,
+            "stream": "sim-other:1"
+          }
+        ],
+        "checks": {
+          "backend": "PASS",
+          "conversation": "PASS",
+          "frontend": "PASS",
+          "input": "PASS",
+          "playback": "FAIL"
+        },
+        "completion_tick": 8,
+        "effect_count": 1,
+        "endpoint_id": "sim-charm",
+        "execution_count": 1,
+        "execution_id": "exec-1",
+        "expected_token": "青竹-73",
+        "first_matching_frame_tick": null,
+        "intent_id": "intent:wrong-endpoint:turn-1",
+        "last_matching_frame_tick": null,
+        "matched_playback_count": 0,
+        "playback_with_signal_count": 1,
+        "prompt_key": "a17",
+        "receipt_send_attempts": 1,
+        "receipt_tick": 12,
+        "request_attempts": 1,
+        "result_id": "r:wrong-endpoint:turn-1",
+        "result_send_attempts": 1,
+        "speech_end_tick": 2,
+        "task_id": "wrong-endpoint:turn-1"
+      }
+    ]
+  }
+]

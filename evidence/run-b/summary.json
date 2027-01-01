@@ -1,0 +1,39 @@
+{
+  "eval_projection": {
+    "counts": {
+      "FAIL": 7,
+      "PASS": 4,
+      "UNVERIFIED": 1
+    },
+    "rows": 12
+  },
+  "fixed_wire": {
+    "cases": 2,
+    "counts": {
+      "FAIL": 1,
+      "PASS": 1,
+      "UNVERIFIED": 0
+    },
+    "research_timelines_match": true
+  },
+  "integration": {
+    "cases": 11,
+    "counts": {
+      "FAIL": 7,
+      "PASS": 3,
+      "UNVERIFIED": 1
+    },
+    "events": 326,
+    "turns": 13
+  },
+  "reference_eval": {
+    "FAIL": 4,
+    "PASS": 5,
+    "UNVERIFIED": 1
+  },
+  "reference_it": {
+    "tests_passed": 4
+  },
+  "scope": "offline simulated behavior and pinned wire fixtures",
+  "version": "0.1.0-rc.1"
+}

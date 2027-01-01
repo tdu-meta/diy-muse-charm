@@ -1,0 +1,3 @@
+PASS normal: 59 events; receipt=acknowledged; virtual playback=True; actual playback=unobserved
+PASS missing-matching-ack: 60 events; receipt=timed_out; virtual playback=True; actual playback=unobserved
+PASS byte order, capture framing, relay splitting/reassembly, wrong/late IDs, ACK without playback, PCM without delegation, zero automatic redispatches
