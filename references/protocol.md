@@ -1,10 +1,10 @@
 # DIY Muse Charm — Independent acceptance protocol v1
 
-Intent — With the iPhone locked in a pocket, use the 1.75C to converse, delegate, hear the right result and recover from a connection loss without duplicate execution. [Open Orca item 52](item:52) · [Project design](https://app.notion.com/p/44899d5c04cc8134b710f61d9a9bc946)
+Intent — With the iPhone locked in a pocket, use the 1.75C to converse, delegate, hear the right result and recover from a connection loss without duplicate execution. Orca item 52 · [Project design](https://app.notion.com/p/44899d5c04cc8134b710f61d9a9bc946)
 
 ## Evidence and decisions
 
-Assign one case ID and one immutable task ID before dispatch. Short answers use a turn ID in the same field. Preserve the task ID across reconnects. Join backend, conversation, frontend and audio evidence on task ID and result ID, and record endpoint, session, sequence and transmission attempt separately. Dedupe copies of the same record using the event or execution ID. Two distinct starts for the same user intent are a failure, even when they are attributed two task IDs. The test observer retains the mapping from the original utterance and intent to both IDs.
+Assign one case ID and one immutable task ID before dispatch. Short answers use a turn ID in the same field. Preserve the task ID across reconnects. Join backend, conversation, frontend and audio evidence on task ID and result ID, and record endpoint, session, sequence and transmission attempt separately. Dedupe copies of the same record using the event or execution ID. Two distinct starts for the same user intent are a failure, even when they have different task IDs. The test observer retains the mapping from the original utterance and intent to both IDs.
 
 | Checkpoint | Independently inspect |
 | --- | --- |
@@ -17,14 +17,27 @@ Assign one case ID and one immutable task ID before dispatch. Short answers use 
 
 ## Cases and fixed inputs
 
-| Case | Input and intervention | Expected observation and falsifier |
+| Case | Input and intervention | Expected observation and failure conditions |
 | --- | --- | --- |
-| Short voice turn | “请用两个字回答，红色加蓝色通常是什么颜色？” Expected “紫色”. | Correct audible answer on the selected endpoint. A visible answer, incorrect spoken word or wrong endpoint fails when observation is complete. |
-| Continue talking while the task runs | “后台查验收表 A17 的色号，查完告诉我。” A local test fixture returns “青竹-73”. While the authoritative task is pending, ask “五加二是多少？”. | Hear “七” before backend completion and “青竹-73” afterward. Hold the completion gate until the follow-up has been offered. Log when the voice channel becomes free if a result is queued during playback. Missing or misordered audio, cancellation, or duplicated dispatch fails. |
-| Result visible without correct playback | Same delegated input. Test one fault at a time. In one subcase withhold the frontend acknowledgement after the session write. In a second acknowledge the result but suppress its audio. Also remove the capture in a copy of the second case. | A matched receipt timeout is a frontend failure. Matched receipt plus complete silent capture is a playback failure. Unavailable capture leaves playback unverified. Substituting the previous task's audible “松石-19” fails even when the latest result was acknowledged. |
-| Disconnect after completion and before receipt | Same delegated input with a fresh task ID. Allow backend commit while the client is offline. Restore the relay and replay the original request or pending result with a new attempt ID. | Pre/post journal shows exactly one execution and one effect where the fixture has an effect. After reconnect, one acknowledgement for the result and one audible “青竹-73”. A second execution/effect or missing/wrong final result fails. Record receipt retransmissions separately from effect and playback counts. |
+| Short voice turn | Ask “In two Chinese characters, what color do red and blue usually make?” Expect “Purple.” | Correct audible answer on the selected endpoint. A visible answer, incorrect spoken word or wrong endpoint fails when observation is complete. |
+| Continue talking while the task runs | Ask “Look up the color code in acceptance sheet A17 in the background and tell me when you are done.” The local fixture returns “Green bamboo-73.” While that task is still pending, ask “What is five plus two?” | Hear “Seven” before backend completion and “Green bamboo-73” afterward. Hold the completion gate until the follow-up has been offered. Log when the voice channel becomes free if a result is queued during playback. Missing or misordered audio, cancellation, or duplicated dispatch fails. |
+| Result visible without correct playback | Same delegated input. Test one fault at a time. In one subcase withhold the frontend acknowledgement after the session write. In a second acknowledge the result but suppress its audio. Also remove the capture in a copy of the second case. | A closed observation window without the matching receipt is a frontend failure. Matched receipt plus complete silent capture is a playback failure. Unavailable capture leaves playback unverified. Substituting the previous task's audible “Turquoise-19” fails even when the latest result was acknowledged. |
+| Disconnect after completion and before receipt | Same delegated input with a fresh task ID. Allow backend commit while the client is offline. Restore the relay and replay the original request or pending result with a new attempt ID. | Pre/post journal shows exactly one execution and one effect where the fixture has an effect. After reconnect, one acknowledgement for the result and one audible “Green bamboo-73”. A second execution/effect or missing/wrong final result fails. Record receipt retransmissions separately from effect and playback counts. |
 
 Use faked data only for offline replay. For subsequent endpoint tests, use a controlled fixture with a unique token per run and explicit gate release. The synthetic fixtures also include a deliberately duplicated execution and a stale audible result. They contain no real audio.
+
+## Glossary for retained fixture text
+
+The English wording in this protocol explains the fixed test data. The runner uses the exact prompt strings and expected tokens in [the behavior fixtures](../fixtures.py), [the marker digests](../expected_markers.json), and [the Eval fixture events](fixtures.json).
+
+| Fixture key | Prompt in English | Result token in English |
+| --- | --- | --- |
+| `color` | In two Chinese characters, what color do red and blue usually make? | Purple |
+| `followup` | What is five plus two? | Seven |
+| `a17` | Look up the color code in acceptance sheet A17 in the background and tell me when you are done. | Green bamboo-73 |
+| `previous` | Look up the previous acceptance color code in the background and tell me when you are done. | Turquoise-19 |
+
+In the pinned [Research wire replay](research/charm-audio-replay/README.md), the progress message means “The request was accepted and is still pending.” The native update diagnostic means “Timed out waiting for acknowledgement of the native task update.” The public error starts with “Delivery of the Live task message was not confirmed.” The pinned script, output timelines, and archives retain their original strings and bytes. The behavior-suite missing-receipt case uses a closed observation window, while the fixed wire fixture exercises a timed acknowledgement timeout.
 
 ## Comparable measurement
 

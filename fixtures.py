@@ -3,6 +3,7 @@
 from base64 import b64encode
 from struct import pack
 
+# Keep the speech samples and result tokens exact. See references/protocol.md for English glosses.
 PROMPTS = {
     "color": "请用两个字回答，红色加蓝色通常是什么颜色？",
     "followup": "五加二是多少？",

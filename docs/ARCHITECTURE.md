@@ -1,95 +1,95 @@
-# DIY Muse Charm · 技术架构与设计评审
+# DIY Muse Charm — Architecture and Design Review
 
-**架构 v0.2 · 产品取舍已确认　·　2026-12-31 PT　·　工程主责 Engineering Lead**
+**Architecture v0.2 · Product decisions confirmed · December 31, 2026 PT · Engineering Lead**
 
-[原设计](https://app.notion.com/p/44899d5c04cc8134b710f61d9a9bc946) · [项目目标与验收](https://app.notion.com/p/44899d5c04cc812480b7e4d805353558) · [架构决策记录](item:55) · [已验收的离线版本](https://app.notion.com/p/44899d5c04cc81d6a375cc1cc3e719c3)
+[Original design](https://app.notion.com/p/44899d5c04cc8134b710f61d9a9bc946) · [Project goals and acceptance](https://app.notion.com/p/44899d5c04cc812480b7e4d805353558) · [Accepted offline version](https://app.notion.com/p/44899d5c04cc81d6a375cc1cc3e719c3)
 
-**版本依据**　主人在[架构评审事项](item:55) e684 确认三项产品选择。本文更新 e680 的评审稿，取代其中关于首版轮流说话的建议。技术实现与实测状态由各阶段验收证据决定。
+The owner confirmed three product decisions in Orca item 55, event e684. This is the English edition of e686, which updates the e680 review draft and replaces its recommendation for turn-taking in the first build. The acceptance evidence at each milestone determines what has been implemented and verified.
 
-**目标体验**　人在屋外，iPhone 锁屏放在口袋里。对挂件交代任务后能继续聊，随时可以开口打断播报。后台完成后，挂件等到对话空档自动简短播报对应结果。短暂断网恢复后，原任务只执行一次。与直接使用手机对照，实测首音、失败次数和掏手机次数。
+The intended experience is to delegate a task from the wearable while outdoors with the iPhone locked in a pocket, keep talking, and interrupt playback by speaking at any point. When the task finishes, the wearable automatically reads a brief result at the next conversational gap. After a brief disconnect, the original task executes only once. Compare time to first audio, failures, and phone pickups against direct iPhone use.
 
-**当前可运行范围**　版本 `0.1.0-rc.1` 提供进程内设备模拟、模拟 Mac Relay 和两条固定协议回放。独立复测覆盖 11 个行为场景。声音是可比对的合成标记。真实 Mac 端到端基线、板端固件、iPhone 桥接与锁屏外出仍缺实测。下图描述目标结构。
+Version `0.1.0-rc.1` provides an in-process device simulator, a simulated Mac Relay, and two pinned wire replays. Independent retesting covered 11 behavior scenarios. The audio consists of synthetic markers that can be compared byte for byte. The live Mac end-to-end baseline, board firmware, iPhone relay, and outdoor use with the phone locked still need verification. The diagram shows the intended architecture.
 
-## 一、系统边界
+## 1. System boundaries
 
 ```mermaid
 flowchart LR
-  B["1.75C 挂件<br/>采集、播音、状态"]
-  P["iPhone 中继<br/>锁屏与连接管理"]
-  R["Mac Device Relay<br/>连接、分帧、端点路由"]
-  G["Qwen Gateway<br/>会话、语音所有权"]
-  V["实时语音前端<br/>实时问答与生成"]
-  J["任务执行与结果记录<br/>稳定任务标识、状态查询"]
-  A["可替换的后台 Agent"]
-  B <-->|"M1 · 家庭 Wi-Fi"| R
-  B <-->|"M2 · BLE 优先验证"| P
-  P <-->|"蜂窝网络与 Tailscale"| R
-  R <-->|"GCP 会话与音频"| G
+  B["1.75C wearable<br/>Capture, playback, status"]
+  P["iPhone relay<br/>Lock screen and connection management"]
+  R["Mac Device Relay<br/>Connection, framing, endpoint routing"]
+  G["Qwen Gateway<br/>Sessions and voice ownership"]
+  V["Realtime voice frontend<br/>Conversational replies and generation"]
+  J["Task execution and result records<br/>Stable task IDs and status lookup"]
+  A["Replaceable backend agent"]
+  B <-->|"M1: Home Wi-Fi"| R
+  B <-->|"M2: Test BLE first"| P
+  P <-->|"Cellular and Tailscale"| R
+  R <-->|"GCP sessions and audio"| G
   G <--> V
-  G <-->|"委派与结果"| J
+  G <-->|"Delegation and results"| J
   J <--> A
 ```
 
-两条链路复用同一套 Mac 会话和任务处理。居家路径为挂件 ⇄ Wi-Fi ⇄ Mac Relay ⇄ Gateway。外出优先验证挂件 ⇄ BLE ⇄ 锁屏 iPhone ⇄ 蜂窝网络 ⇄ Mac。热点备选由挂件负责远程接入和恢复。每次只允许一个目标语音端点持有当前会话的播放权。
+Both routes share the same Mac session and task handling. At home, the wearable connects over Wi-Fi to the Mac Relay and Gateway. Outdoors, test BLE from the wearable to a locked iPhone first, with the phone relaying over its cellular connection to the Mac. If the phone hotspot is used instead, the wearable handles remote access and recovery itself. Only one target voice endpoint can hold playback ownership for the current session at a time.
 
-| 边界 | 责任和接口 | 现有证据与缺口 |
-|---|---|---|
-| 挂件 | 播放中持续检测用户语音、回声抑制、帧序号、可中断的播放缓冲、听取中／处理中／播报中／离线提示。模型配置与上游凭证留在 Mac | 原设计选定 Waveshare ESP32-S3-Touch-AMOLED-1.75C。C3 半双工参考无法确认该板的音频驱动、时钟和回声消除能力 |
-| Mac Relay | 在设备和 Gateway 间转发。约束输入格式，按响应路由输出，断线清空旧音频，重新确认会话所有权 | 固定样例有两个 WebSocket 跳点，设备入口为 `/api/realtime`。样例 Relay 与已观察到的 Desktop Gateway 可能同时使用 3101。实际入口、鉴权、进程归属和端口分配待核实 |
-| Gateway 与语音前端 | `session.hello → session.ready` 后核对输入能力、租约代次、语音所有权及 `voice.ready`，再开放收发。按连接和请求 ID 匹配前端确认 | 已回放 Qwen Audio Agent 2.3.0 源码对应的 GCP 7.0.0 夹具。已装二进制的一致性、实际 provider 与 Relay 分发方式待核实 |
-| 后台执行与恢复 | 建议复用权威任务记录，保留原始意图、执行、效果和结论。前台语音暂停、播放或重连时，任务独立继续 | 离线去重使用内存。真实后端能否按稳定键查询、跨进程恢复、提供执行日志与结果补送均待验证 |
-| iPhone | 透传已授权会话的音频，管理 BLE、锁屏和网络切换，显示连接异常 | 手机到 Mac、板到手机、锁屏双向音频分别验收。当前工具链与远程可达性证据不足以证明任一条完整链路 |
+| Component | Responsibilities and interfaces | Evidence and open questions |
+| --- | --- | --- |
+| Wearable | Detect user speech during playback, suppress echo, number audio frames, make playback buffers interruptible, and show listening, processing, playback, and offline states. Model configuration and upstream credentials stay on the Mac. | The original design specifies the Waveshare ESP32-S3-Touch-AMOLED-1.75C. The half-duplex C3 reference leaves this board's audio driver, clock, and echo cancellation unverified. |
+| Mac Relay | Forward traffic between the device and the Gateway. Enforce input format, route output by response, clear stale audio on disconnect, and reconfirm session ownership. | The pinned example uses two WebSocket hops and the `/api/realtime` device endpoint. The sample Relay and the observed Desktop Gateway may both use port 3101. The actual entry point, authentication, owning process, and port allocation still need verification. |
+| Gateway and voice frontend | After `session.hello` and `session.ready`, verify input capability, lease generation, voice ownership, and `voice.ready` before enabling audio in either direction. Match frontend acknowledgements by connection and request ID. | The replay uses GCP 7.0.0 fixtures for the Qwen Audio Agent 2.3.0 source. Installed binary parity, the actual provider, and how the Relay is distributed still need verification. |
+| Background execution and recovery | Reuse the authoritative task record where possible. Retain the original intent, execution, effect, and outcome. Keep the task running while foreground voice is paused, playing audio, or reconnecting. | Offline deduplication is in memory. The live backend still needs verification for stable-key lookup, recovery across processes, execution logs, and resending results. |
+| iPhone | Forward audio for the authorized session, manage BLE, lock-screen operation and network handoffs, and show connection problems. | Test the phone-to-Mac link, the board-to-phone link, and two-way audio with the phone locked separately. The current toolchain and reachability evidence leave all three complete paths unverified. |
 
-**音频契约**　固定协议样例双向为 24 kHz、单声道、PCM16LE。上行每个 20 ms 测试帧为 960 B。下行按至多 4096 个 base64 字符切片，分段解码，按 `responseId` 和 `turnId` 关联。`3840 + 960 B` 对应设备端 `3072 + 768 + 960 B`。离线行为测试另用 16 kHz 标记。若 BLE 直接承载该 24 kHz 原始音频，单向净载荷为 384 kbit/s，同时双向为 768 kbit/s，尚未计入协议开销。先测有效吞吐、丢帧、功耗和缓冲，再决定是否增加压缩及转码。
+The pinned protocol uses 24 kHz mono PCM16LE in both directions. Each 20 ms uplink test frame is 960 B. Downlink chunks contain at most 4,096 base64 characters and are decoded separately. Correlate them by `responseId` and `turnId`. The fixture's `3840 + 960 B` becomes `3072 + 768 + 960 B` on the device side. The offline behavior tests use separate 16 kHz markers. Sending raw 24 kHz audio over BLE would require a payload rate of 384 kbit/s in one direction or 768 kbit/s for simultaneous two-way audio, excluding protocol overhead. Measure effective throughput, frame loss, power use, and buffering before deciding whether to add compression or transcoding.
 
-## 二、已确认的设计取舍与验证方法
+## 2. Confirmed trade-offs and how to verify them
 
-| 主人确认的选择 | 方案取舍 | 对验收的影响 |
-|---|---|---|
-| 首版就要能随时用语音打断 | 允许用户自然插话，增加了边播边听、回声控制和丢弃旧音频的工程难度。按键和半双工可以辅助排障 | M1 必须验证播放中插话。仅能等播完再说，或必须按键，均判未通过 |
-| 等对话空档自动播简短结果 | 用户少一次确认，代价是需要判断话轮边界、处理排队和外放内容。默认只播简短结论 | 结果在说话期间到达时排队，空档自动播一次。错播、抢话、漏播和重播都要记录 |
-| 外出优先用 BLE 连接锁屏 iPhone，由手机中继 | 板端把广域连接交给手机。重点风险为 BLE 有效吞吐、锁屏后台运行和断线恢复。热点直连为备选 | M2 先测挂件 ⇄ BLE ⇄ 锁屏 iPhone ⇄ 蜂窝网络与 Tailscale ⇄ Mac。仅有手机到 Mac 的通路不足以通过整体验收 |
+| Owner's decision | Trade-off | Acceptance criteria |
+| --- | --- | --- |
+| The first build must support voice interruption at any point during playback. | Natural interruption requires simultaneous listening and playback, echo control, and discarding stale audio. Buttons and half-duplex mode can help with debugging. | M1 must demonstrate interruption while playback is active. Waiting for playback to finish or requiring a button fails acceptance. |
+| Automatically play back a brief result at the next conversational gap. | This removes a confirmation step and requires turn-boundary detection, queue handling, and care with what plays aloud. The default announcement is a brief result. | Queue results that arrive during speech and play them once at the next gap. Record wrong results, playback that talks over the user, missed results, and duplicates. |
+| Outdoors, test BLE to a locked iPhone acting as the relay first. | The iPhone handles wide-area connectivity. Effective BLE throughput, background operation while locked, and recovery after disconnect are the main risks. A direct connection from the wearable through the phone hotspot is the fallback. | M2 tests the wearable over BLE to the locked iPhone and then over cellular and Tailscale to the Mac. The full path must pass, including both the wearable and the phone. |
 
-### 播报仲裁与打断
+### Playback arbitration and interruption
 
-以下为工程设计和测试规范。三项体验要求仍需运行证据。设备与服务访问按原授权边界执行。
+The following design and test requirements need runtime evidence. The existing authorization limits still apply to device and service access.
 
-- **用户开口时优先交还话权。** 播放期间持续检测近端语音并抑制扬声器回声，保留起音。识别真实插话后，在端点停止当前播音、释放该响应剩余缓冲，并按连接代次和响应标识丢弃迟到音频。停止旧响应的播放与取消后台任务是两种操作。未收到明确取消请求时，原委派继续。
-- **结果到达时先核对归属。** 后台结果按任务、结果和目标端点入队。用户发言、实时回答或等待当前话轮应答时保持排队。检测到当前话轮已结束、双方均空闲且端点仍持有播放权，再触发一次简短播报。短暂停顿不能单独作为话轮结束信号。出队前重查归属和是否过期。
-- **被打断与送达分开记账。** 如果结果播报本身被打断，记录中断位置和结果 ID，保留可追溯的未完整交付状态。以原结果支持用户要求重听，禁止重新委派或把中断误记为正常播完。
-- **边界测试。** 对普通回复和后台结果，分别在开头、中段、末段插话，观察旧声音停止、用户首字保留、新问题能得到响应、迟到帧被丢弃。另测设备独自播音时无用户发言，排查自激和误停。记录用户起音至旧声停止、旧帧残留和新一轮识别，测量值与通过阈值分列。
-- **竞态测试。** 在用户发言中、实时回答中、插话瞬间及空闲时分别注入任务完成，核对队列顺序和最终内容。模拟重连重送同一结果，检查只执行一次、只提交一处效果，并且没有重复完整播报。执行、回执、播放的观测分别保存。
+- **Give the user the floor when they start speaking.** Detect near-end speech during playback, suppress speaker echo, and preserve the onset of the user's speech. On a genuine interruption, stop playback at the endpoint, release the remaining buffer for that response, and drop late audio by connection generation and response ID. The delegated task continues unless the user explicitly cancels it.
+- **Check result ownership on arrival.** Queue each background result by task, result, and target endpoint. Keep it queued while the user is speaking, the frontend is answering, or the current turn is awaiting a reply. Once the turn has ended, both sides are idle, and the endpoint still owns playback, play one brief result. A short pause by itself is insufficient. Recheck ownership and expiry before taking the result from the queue.
+- **Record interruption and delivery separately.** If the announcement is interrupted, record where playback stopped and the result ID, and retain an auditable incomplete-delivery state. Replay the original result on request. Keep the original task and mark the earlier delivery incomplete.
+- **Test interruption boundaries.** Interrupt ordinary replies and background results at the beginning, middle, and end. Verify that old audio stops, the user's first word is preserved, the new question gets a response, and late frames are dropped. Also test device playback with no user speech to detect feedback and false stops. Record the time from the user's speech onset to playback stopping, residual old frames, and recognition in the new turn. Report measurements and acceptance thresholds separately.
+- **Test race conditions.** Inject task completion while the user is speaking, during a realtime reply, at the moment of interruption, and while idle. Check queue order and the final content. After a simulated reconnect, resend the same result and check for one execution, one committed effect, and no duplicate complete playback. Preserve separate execution, acknowledgement, and playback observations.
 
-**工程选择**　优先把模型与后台工具保留在 Mac 端的可替换适配层。这样可以独立换模型、核对回执和升级任务执行逻辑，代价是 Mac 需可达且保持工作。任务执行记录优先复用现有后端，只有确认缺少可核验的去重或恢复接口时才评审新增持久化组件。
+Keep models and backend tools behind replaceable adapters on the Mac. This lets the project change models, inspect acknowledgements, and upgrade task execution independently, and requires the Mac to stay reachable and operational. Prefer the existing backend for task execution records. Review a new persistence component only after confirming that the existing backend lacks a verifiable deduplication or recovery interface.
 
-## 三、委派、继续对话与断线恢复
+## 3. Delegation, continued conversation, and reconnect recovery
 
-1. 以一次明确的用户委派生成稳定的意图标识。重传沿用该标识，重复说出相同文本可能是新的用户意图。执行端按稳定键查重并分配任务 ID，重试另记尝试号和连接代次。
-2. 后台任务保持运行。用户问“五加二是多少”时，语音路径要在原任务完成前回答“七”。原任务完成后，权威日志记录执行 ID、效果 ID、任务 ID 和结果 ID，再单独核对会话写入并按第二节确定播报时机。
-3. Gateway 记录同一连接上 `session.commentary.append` 的 `event_id` 及 `appended.client_event_id`。错连接、错 ID 或通用错误均不能充当匹配确认。此回执、设备收到缓冲和人实际听到是三个观测点。
-4. 输出端按当前会话、任务、结果和目标端点检查归属。真实音频事件缺少 commentary 请求 ID。并发时需要从请求到 turn/response 的稳定映射或唯一内容标记与独立听证，证据不足保留未验证。单凭时间相邻无法确认因果关系。
-5. 断线后重握手并确认租约和语音所有权，查询原任务终态。只补送已知欠交的结果，按结果与端点去重。若执行状态不明，先核对权威日志，禁止为补回执而重派。若仅缺播放证据，记录交付未知，避免自动重复播出。真实样例的任务回放与语音恢复需分别验证。
+1. Assign a stable intent ID to each explicit delegation. Retransmissions retain that ID. Repeating the same words may be a new user intent. The executor uses the stable key to deduplicate and assign a task ID, with attempt number and connection generation recorded separately for retries.
+2. Keep the background task running. If the user asks “What is five plus two?”, the voice path must answer “Seven” before the original task completes. On completion, the authoritative log records the execution ID, effect ID, task ID, and result ID. Check the conversation write separately and apply the playback rules in Section 2.
+3. The Gateway records the `event_id` for `session.commentary.append` and `appended.client_event_id` on the same connection. A different connection, a wrong ID, or a generic error cannot count as a matching acknowledgement. Observe that acknowledgement, receipt of the buffer by the device, and audio actually heard as three distinct events.
+4. At the output endpoint, check ownership against the current session, task, result, and target endpoint. Live audio events lack the commentary request ID. With concurrent speech, use a stable request-to-turn/response mapping or a unique content marker with independent listening. Mark the result unverified when the evidence cannot establish the link. Timing alone is insufficient.
+5. After a disconnect, redo the handshake, confirm the lease and voice ownership, and look up the original task's final state. Resend only results known to be outstanding and deduplicate by result and endpoint. When execution status is unclear, consult the authoritative log before acting. Never dispatch again just to obtain a receipt. If only playback evidence is missing, record delivery as unknown and avoid automatic duplicate playback. Verify real task replay and voice recovery separately.
 
-**判据**　同一意图出现两个执行 ID 即失败，即使只产生一次效果。完整观察窗内缺匹配回执、完整静音、非用户触发的截断、旧结果或错端点均失败。用户主动打断时另验停止播放和话权切换，结果完整送达仍需独立证据。捕获缺失判未验证。设备自报播放结束只能辅助定位。模拟时检验 PCM 字节，实机时由独立观察者核对指定端点从首音至末音的内容。
+Two execution IDs for the same intent are a failure even if only one effect was committed. Fail when a complete observation window shows a missing matching receipt, complete silence, truncation without user intervention, an old result, or the wrong endpoint. For a deliberate interruption, verify stopping playback and handing the conversation back to the user separately. Complete delivery still requires its own evidence. Missing capture is unverified. The device's own playback-complete event is a diagnostic. Check PCM bytes in simulation. On real hardware, an independent observer verifies the content at the intended endpoint from the first sound to the last.
 
-## 四、关键里程碑与验收
+## 4. Milestones and acceptance
 
-Engineering Lead 负责集成和验收结论。Research 核验接口，IT 负责需授权的环境操作，Eval 独立复测。日期为规划依据。2027-01-19 是预计到货日，交付日期取决于验收证据。
+The Engineering Lead owns integration and acceptance. Research verifies the interface, IT handles authorized environment operations, and Eval independently retests. Dates support planning. The expected hardware arrival date is January 19, 2027. Delivery depends on the acceptance evidence.
 
-| 阶段 | 当前状态与依赖 | 结束条件与证据 | 通过后能决定什么 |
-|---|---|---|---|
-| M0 · 离线集成 | 已验收，版本 `0.1.0-rc.1` | 两次独立复跑各 11 案。3 个正常场景通过，7 个故障被拒，1 个缺观测保留未知。两条固定协议回放分别确认与超时 | 保留作行为和协议回归基线 |
-| M0 · 真实 Mac 基线 | 未完成。2027-01-01 项目评审点，核对现有接入和授权范围；实测依赖单独的音频及必要用量许可 | 固定模型、输入和断句配置，完成短答和委派期间跟进。记录说完至首音、结果写入、匹配回执、正确播出及各层失败。保存可校准的时间线 | 区分上游派发或播报缺口和后续设备链路引入的问题 |
-| M0 · 手机到 Mac 预检 | 可在板到货前独立验证，依赖相应设备授权 | 手机关闭 Wi-Fi 后测试双向音频、锁屏、重连。另查外部 PCM 接入能力与工具链 | 确定 BLE 中继优先路径上可复用的接口与需要实现的手机桥接能力 |
-| M1 · 居家真板 | 待 1.75C 到货和设备操作授权。先录放自检，再接 LAN | 关闭 Mac 收音，在另一房间免按键多轮对话。首版须能在播报过程中随时直接用语音打断。后台等待期间继续交谈，结果在空档自动简短播出。按第二节核对打断、回声、错播和独立听证 | 确认挂件可以独立承担收音和播音 |
-| M2 · 外出锁屏 | 依赖 M1、BLE 桥接与手机实测授权 | 离开家庭 Wi-Fi，挂件通过 BLE 连接全程锁屏在口袋里的 iPhone，由手机中继到 Mac。复验语音打断和空档播报。短暂断网后原任务仅执行一次，正确结果到达指定端点。与直接用手机做同题成对比较，记录首音、失败、未验证及取机次数 | 评价额外硬件是否确实减少操作，决定保留哪条路线 |
+| Milestone | Status and dependencies | Completion criteria and evidence | Decision supported by acceptance |
+| --- | --- | --- | --- |
+| M0 · Offline integration | Accepted, version `0.1.0-rc.1`. | Two independent runs covered 11 scenarios each. Three normal cases passed, seven injected faults were rejected, and one case with missing observation remained unverified. The two pinned wire replays produced a matching acknowledgement and an expected timeout, respectively. | Retain the behavior and protocol regression baseline. |
+| M0 · Live Mac baseline | Pending. The January 1, 2027 project review checks current integration and authorization. Live tests require separate audio permission and any necessary usage approval. | Hold model, input, and speech endpointing settings fixed. Run a short reply and a follow-up during delegation. Record speech end to first audio, result write, matching acknowledgement, correct audible output, and failures at each layer. Retain a timeline that can be calibrated. | Distinguish upstream dispatch or playback gaps from problems introduced by subsequent device links. |
+| M0 · Phone-to-Mac preflight | Can run separately before the board arrives, with device authorization. | Disable phone Wi-Fi. Check two-way audio, lock-screen behavior, and reconnect. Separately check external PCM input and toolchain support. | Identify interfaces that the preferred BLE relay path can reuse and the capabilities needed in the phone bridge. |
+| M1 · Physical board at home | Awaiting the 1.75C and device authorization. Check recording and playback locally before joining the LAN. | Disable Mac audio capture and hold a hands-free, multi-turn conversation from another room. The first board build must accept voice interruption at any point during playback. Keep talking while a background task runs and hear its brief result automatically at the next conversational gap. Apply Section 2 to verify interruption, echo control, correct playback, and independent listening. | Confirm that the wearable can handle capture and playback on its own. |
+| M2 · Outdoors with the phone locked | Depends on M1, a BLE bridge, and authorization for phone testing. | Leave home Wi-Fi. Keep the iPhone locked and pocketed throughout while the wearable connects over BLE and the phone relays to the Mac. Retest voice interruption and automatic playback at the next gap. After a brief disconnect, verify one execution of the original task and the correct result at the intended endpoint. Compare matched tasks against direct iPhone use and record time to first audio, failures, unverified cases, and phone pickups. | Determine whether the extra hardware reduces manual interaction and which route to keep. |
 
-原设计的短答 1–2 秒、额外 100–300 毫秒和 200 毫秒候选目标均待测。离线投影中的时间差来自事件序号，取机次数未实测。
+The original short-reply target of 1–2 seconds and candidate added-latency figures of 100–300 ms and 200 ms still need measurement. Offline projections use event sequence numbers for time differences. Phone pickups were unobserved.
 
-## 五、工程实现与证据入口
+## 5. Implementation and evidence
 
-- [工程归档与验收记录](item:53) 的 e664 保存 `diy-muse-charm-m0-0.1.0-rc.1.zip`，SHA-256 为 `23350e37a3a98cdb7ee343d446bdf68a4ba3d0fcc76961def606b65caddbcb75`。入口为 `run.py`，行为模型为 `model.py`，固定协议适配为 `fixed_wire.py`，判定器为 `assess.py`。
-- e670 记录独立复算和勘误。每轮实际 13 个输出，独立复跑有 12 个逐字节相同，差异来自 `it.txt` 中的系统随机缓存文件名。原始事件与评分一致。e674 为英文交付与复跑说明。
-- Git 基线以原始 ZIP 文件清单和标签 `offline-v0.1.0-rc.1` 追溯，架构决策随文档单独提交。版本号、可恢复仓库包和干净检出的复跑记录以[工程评审事项](item:55)为准。
+- Orca item 53, event e664, preserves `diy-muse-charm-m0-0.1.0-rc.1.zip`. Its SHA-256 is `23350e37a3a98cdb7ee343d446bdf68a4ba3d0fcc76961def606b65caddbcb75`. Use the [replay entry point](https://github.com/tdu-meta/diy-muse-charm/blob/faba8177594224910b3c4a38a755228bbb952a15/run.py), [behavior model](https://github.com/tdu-meta/diy-muse-charm/blob/faba8177594224910b3c4a38a755228bbb952a15/model.py), [pinned wire adapter](https://github.com/tdu-meta/diy-muse-charm/blob/faba8177594224910b3c4a38a755228bbb952a15/fixed_wire.py), and [evidence adjudicator](https://github.com/tdu-meta/diy-muse-charm/blob/faba8177594224910b3c4a38a755228bbb952a15/assess.py).
+- Event e670 records the independent retest and errata. Each run produces 13 files. The two independent runs matched byte for byte on 12 files. The only difference was the system-generated cache filename in `it.txt`. Raw events and verdicts matched. Event e674 contains the English handoff and reproduction instructions.
+- Trace the Git baseline through the original ZIP manifest and the `offline-v0.1.0-rc.1` tag. Architecture decisions are in separate documentation commits. Orca item 55 records the version, recoverable repository bundle, and clean-checkout replay results.
 
-[固定接口依据](https://app.notion.com/p/44899d5c04cc81bda441f41c5e62078f) · [环境检查](https://app.notion.com/p/44899d5c04cc819b8446d24dd150d491) · [独立判据](https://app.notion.com/p/44899d5c04cc814a8bb5c7cb07bf834c)
+[Pinned interface reference](https://app.notion.com/p/44899d5c04cc81bda441f41c5e62078f) · [Environment checklist](https://github.com/tdu-meta/diy-muse-charm/blob/main/references/environment-check.md) · [Independent acceptance protocol](https://github.com/tdu-meta/diy-muse-charm/blob/main/references/protocol.md)
